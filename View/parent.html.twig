@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>{% block title %}Free Message{% endblock %}</title>
+      {% block stylesheets %}
+      {# Custom CSS #}
+      <link rel="stylesheet" href="View/assets/custom.css">
+      {% endblock %}
+      {% block scripts %}{% endblock %}
+</head>
+
+<body>
+      <header class="container-fluid border-bottom border-3 py-3 mb-4 sticky-top bg-white">
+            <nav>
+                  <ul class="nav w-100 align-items-center">
+                        <li class="d-flex align-items-center me-auto">
+                              <a href="index" class="d-flex align-items-center text-decoration-none"><img class="icon-sm rounded me-2" src="View/assets/icons/home-colored.svg" alt="Accueil">
+                              <h1 class="fs-4 m-0 text-black">Free Message</h1></a>
+                        </li>
+                        <li class="nav-item ms-3"><a class="btn btn-sm btn-primary text-white rounded-pill px-2 my-1 fw-bold" href="create-post">+ Créer</a></li>
+                        
+                        <li class="nav-item ms-3">  
+                        {% if user %}
+                        <div class="d-flex align-items-center gap-2 ">
+                        <span class="fw-medium">{{ user }}</span>
+                        <a href="logout"><img class="icon-sm" src="View/assets/icons/logout.svg" alt="Se déconnecter"></a></div>
+                        {% else %}
+                        <a href="login"><img class="icon-sm" src="View/assets/icons/account.svg" alt="Se connecter"></a>
+                        {% endif %}
+                        </li>
+                  </ul>
+            </nav>
+      </header>
+
+      <main>
+            {% block main %}
+            {# The main content will be inserted here by child templates #}
+            {% endblock %}
+      </main>
+
+      <div class="container-fluid">
+            <footer class="row py-4 mt-4 bg-dark text-white">
+                  <div class="col-12 col-md-4">
+                        <h2 class="fs-5 mb-3">A propos de Free Message</h2>
+                        <p class="opacity-50">Un réseau social moderne combinant le meilleur du partage de contenu et de la découverte.</p>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                        <h2 class="fs-5 mb-3">Contact</h2>
+                        <ul class="opacity-50">
+                              <li>Email : freemessage@contact.com</li>
+                              <li>Téléphone : +33 07 56 65 56 65</li>
+                              <li>Adresse : 12 rue des Bouleaux, 56000, Politown</li>
+                        </ul>
+                  </div>
+                  
+
+                  <div class="col-12 col-md-4">
+                        <h2 class="fs-5 mb-3">Légal</h2>
+                        <ul class="opacity-50">
+                              <li><a href="#" class="text-decoration-none text-white">Conditions d'utilisation</a></li>
+                              <li><a href="#" class="text-decoration-none text-white">Politique de confidentialité</a></li>
+                              <li><a href="#" class="text-decoration-none text-white">Politique de cookies</a></li>
+                        </ul>
+                  </div>
+                  
+            </footer>
+      </div>
+
+      {% block javascripts %}{% endblock %}
+</body>
+
+</html>

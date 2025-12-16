@@ -1,0 +1,18 @@
+{
+    "name": "pg/free-message",
+    "autoload": {
+        "psr-4": {
+            "Pg\\FreeMessage\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "paulgob",
+            "email": "pgobbe.pro@gmail.com"
+        }
+    ],
+    "require": {
+        "twig/twig": "^3.22",
+        "twbs/bootstrap": "5.3.8"
+    }
+}

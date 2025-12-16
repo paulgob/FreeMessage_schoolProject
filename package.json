@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "bootstrap": "^5.3.8",
+    "sass": "^1.95.1"
+  },
+  "scripts": {
+  "build-css": "sass View/assets/custom.scss View/assets/custom.css --style=compressed"}
+}

@@ -1,0 +1,4 @@
+DROP TABLE Post;
+DROP TABLE User;
+DROP TABLE Category;
+DROP TABLE Comment;

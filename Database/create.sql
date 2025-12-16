@@ -1,0 +1,35 @@
+-- Table Category
+CREATE TABLE Category (
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL
+);
+
+-- Table User
+CREATE TABLE User (
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+-- Table Post
+CREATE TABLE Post (
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    imgSrc VARCHAR(500),
+    content TEXT,
+    numberLike INT DEFAULT 0,
+    numberDislike INT DEFAULT 0,
+    categoryID INT NOT NULL,
+    userID INT NOT NULL,
+    FOREIGN KEY (categoryID) REFERENCES Category(ID) ON DELETE CASCADE,
+    FOREIGN KEY (userID) REFERENCES User(ID) ON DELETE CASCADE
+);
+
+-- Table Comment
+CREATE TABLE Comment (
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    content TEXT,
+    postID INT NOT NULL,
+    userID INT NOT NULL,
+    FOREIGN KEY (postID) REFERENCES Post(ID) ON DELETE CASCADE,
+    FOREIGN KEY (userID) REFERENCES User(ID) ON DELETE CASCADE
+);

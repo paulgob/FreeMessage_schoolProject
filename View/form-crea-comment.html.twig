@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>{% block title %}Ajouter un nouveau commentaire - Free Message{% endblock %}</title>
+      {% block stylesheets %}
+      {# Custom CSS #}
+      <link rel="stylesheet" href="View/assets/custom.css">
+      {% endblock %}
+</head>
+
+<body>
+      <header class="d-flex justify-content-between align-items-center p-3 border-bottom border-3">
+            <h1>Ajouter un nouveau commentaire</h1>
+      <nav>
+            <!-- Button to exit the comment creation -->
+            <a class="btn btn-danger rounded-pill text-white fw-bold" href="index">x</a>
+      </nav>
+      </header>
+
+      <form action="/comment" method="post">
+      <input type="hidden" name="method" value="CREATECOMMENT">
+      <input type="hidden" name="postID" value="{{ postID }}">
+
+      <!-- Content -->
+      <h2 class="my-2 text-center">Contenu</h2>
+      <textarea class="form-control" name="comment-content" rows="10" cols="50" maxlength="500" placeholder="Répondez à ce post..." required></textarea>
+
+      <!-- Submit Button -->
+      <div class="d-flex justify-content-center my-3 gap-2">
+            <a class="btn btn-danger text-white" href="index">Annuler</a>
+            <button class="btn btn-success text-white" type="submit">Publier</button>
+      </div>
+      </form>
+
+</body>
+
+</html>

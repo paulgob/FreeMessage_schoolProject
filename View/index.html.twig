@@ -1,0 +1,188 @@
+{% extends "parent.html.twig" %}
+
+{% block title %}Accueil - Free Message{% endblock %}
+
+{% block scripts %}
+<script src="View/assets/script.js" defer></script>
+{% endblock %}
+
+{% block main %}
+
+{# Message notification : example if a user is not logged in while trying to create a post#}
+{% if msg %}
+      <p class="alert alert-warning">{{ msg }}</p>
+{% endif %}
+<section>
+      <!-- OLD !!! Filter selection for content -->
+
+      {# <label for="categories">Catégories :</label>
+      <select name="categories" id="categories">
+            <option value="recommend"><img src="assets/icons/trend.svg"> Recommander</option>
+            <option value="technology">Technologie</option>
+            <option value="gaming">Gaming</option>
+            <option value="sports">Sports</option>
+            <option value="music">Musique</option>
+            <option value="art">Art</option>
+            <option value="food">Nourriture</option>
+            <option value="travel">Voyage</option>
+            <option value="news">Infos</option>
+      </select> #}
+
+      <!-- Filter selection for content -->
+      <div>
+            <h6 class="mb-2 text-center">Catégories</h6>
+            
+            <div class="d-flex flex-nowrap mb-3 overflow-x-auto py-2 justify-content-md-center">
+                  <!-- Recommended (Default : active) -->
+                  
+                  {# <input type="radio" class="btn-check" name="categories" id="cat-recommended" value="recommended" checked>
+                  <label class="btn btn-outline-primary mx-2" for="cat-recommended">
+                        Recommander
+                  </label>
+
+                  <!-- Tech -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-tech" value="technology">
+                  <label class="btn btn-outline-primary mx-2" for="cat-tech">
+                        Technologie
+                  </label>
+
+                  <!-- Gaming -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-gaming" value="gaming">
+                  <label class="btn btn-outline-primary mx-2" for="cat-gaming">
+                        Gaming
+                  </label>
+
+                  <!-- Sports -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-sports" value="sports">
+                  <label class="btn btn-outline-primary mx-2" for="cat-sports">
+                        Sports
+                  </label>
+
+                  <!-- Music -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-music" value="music">
+                  <label class="btn btn-outline-primary mx-2" for="cat-music">
+                        Musique
+                  </label>
+
+                  <!-- Art -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-art" value="art">
+                  <label class="btn btn-outline-primary mx-2" for="cat-art">
+                        Art
+                  </label>   
+
+                  <!-- Food -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-food" value="food">
+                  <label class="btn btn-outline-primary mx-2" for="cat-food">
+                        Nourriture
+                  </label>
+
+                  <!-- Travel -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-travel" value="travel">
+                  <label class="btn btn-outline-primary mx-2" for="cat-travel">
+                        Voyage
+                  </label>
+
+                  <!-- News -->
+                  <input type="radio" class="btn-check" name="categories" id="cat-news" value="news">
+                  <label class="btn btn-outline-primary mx-2" for="cat-news">
+                        Infos
+                  </label>
+            </div> #}
+
+            <div class="d-flex flex-nowrap mb-3 overflow-x-auto py-2 justify-content-md-center">
+                  <button class="category-btn btn btn-outline-primary mx-2 active" id="all">Recommander</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="technology">Technologie</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="gaming">Gaming</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="sports">Sports</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="music">Musique</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="art">Art</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="food">Nourriture</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="travel">Voyage</button>
+                  <button class="category-btn btn btn-outline-primary mx-2" id="news">Infos</button>
+            </div>
+      </div>
+
+      <!-- Filter selection for sorting -->
+      <div class="d-flex flex-nowrap mb-3 justify-content-center">
+            {# <!-- Most Recent (Default : active) -->
+            <input type="radio" class="btn-check" name="filter" id="filter-recent" value="most-recent" checked>
+            <label class="btn btn-outline-secondary mx-2 d-flex align-items-center" for="filter-recent">
+                  <img class="icon-sm rounded me-2" src="View/assets/icons/time.svg"> Plus récents
+            </label>
+
+            <!-- Most Liked -->
+            <input type="radio" class="btn-check" name="filter" id="filter-liked" value="most-liked">
+            <label class="btn btn-outline-secondary mx-2 d-flex align-items-center" for="filter-liked">
+                  <img class="icon-sm rounded me-2" src="View/assets/icons/up-trend.svg"> Plus likés
+            </label> #}
+
+            <!-- Most Recent (Default : active) -->
+            <button class="filter-btn btn btn-outline-secondary mx-2 d-flex align-items-center active" id="most-recent">
+                  <img class="icon-sm rounded me-2" src="View/assets/icons/time.svg"> Plus récents
+            </button>
+
+            <!-- Most Liked -->
+            <button class="filter-btn btn btn-outline-secondary mx-2 d-flex align-items-center" id="most-liked">
+                  <img class="icon-sm rounded me-2" src="View/assets/icons/up-trend.svg"> Plus likés
+            </button>
+      </div>
+
+</section>
+<section>
+      <!-- Content display area -->
+      <div id="container" class="position-relative mx-auto mb-3" style="max-width: 450px; height: 600px;">
+            {% if posts is not empty %}
+                  {% for post in posts %}
+                        <article class="card position-absolute d-flex flex-column w-100 h-100 p-3 shadow-sm bg-white">
+
+                              <span class="hidden postId">{{ post.id }}</span> {# Hidden post ID for JS use #}
+                              
+                              <span class="position-absolute top-2 start-2 badge rounded-pill bg-primary postCategory">{{ post.categoryName }}</span>
+
+                              {% if post.imgSrc %}
+                                    <img src="{{ post.imgSrc }}" alt="Image du post" class="card-img-top" style="max-height: 300px; object-fit: cover; pointer-events: none;">
+                              {% endif %}
+
+                              <div class="card-body mt-2 flex-grow-1">
+                                    <p class="card-text">
+                                    Par <strong>{{ post.userName }}</strong>
+                                    </p>
+
+                                    <p>{{ post.content }}</p>
+                              </div>
+
+                              <div class="d-flex align-items-center justify-content-evenly mt-3">
+                                    <button class="btn">
+                                          <img class="icon-sm rounded" src="View/assets/icons/like.svg"> 
+                                    </button>
+                                    <span class="postLike">{{ post.numberLike }}</span>
+
+                                    {# OLD VERSION OF POST COMMENT BUTTON
+                                    <a href="comment" class="btn comment-btn">
+                                          <img class="icon-sm rounded" src="View/assets/icons/comment.svg">
+                                    </a>
+                                    <span>{{ post.numberComment }}</span> #}
+
+                                    <form method="post" action="/comment">
+                                          <input type="hidden" name="method" value="SHOWCOMMENTPAGE">
+                                          <input type="hidden" name="postID" value="{{ post.id }}">
+                                          <button type="submit" class="btn">
+                                                <img class="icon-sm rounded" src="View/assets/icons/comment.svg">
+                                          </button>
+                                    </form>
+                                    <span>{{ post.numberComment }}</span>
+
+                                    <button class="btn">
+                                          <img class="icon-sm rounded" src="View/assets/icons/dislike.svg">
+                                    </button>
+                                    <span>{{ post.numberDislike }}</span>
+                              </div>
+                        </article>
+                  {% endfor %}
+            {% else %}
+                  <p class="text-center">Aucun post pour le moment.</p>
+            {% endif %}
+      </div>
+      <p class="text-center"><span class="text-success border rounded px-2">Swipe à Droite</span> pour liker ou <span class="text-danger border rounded px-2">Swipe à Gauche</span> pour disliker</p>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>{% block title %}Créer un nouveau post - Free Message{% endblock %}</title>
+      {% block stylesheets %}
+      {# Custom CSS #}
+      <link rel="stylesheet" href="View/assets/custom.css">
+      {% endblock %}
+</head>
+
+<body>
+      <header class="d-flex justify-content-between align-items-center p-3 border-bottom border-3">
+            <h1>Créer un nouveau post</h1>
+      <nav>
+            <!-- Button to exit the post creation -->
+            <a class="btn btn-danger rounded-pill text-white fw-bold" href="index">x</a>
+      </nav>
+      </header>
+
+      <form action="/index" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="method" value="CREATE_POST">
+
+      <!-- Category -->
+      <h2 class="my-2 text-center">Catégorie</h2>
+      <fieldset class="container mb-3">
+            
+            <div class="row">
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="technology">
+                        Technologie
+                  </label>
+
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="gaming">
+                        Gaming
+                  </label>
+            </div>
+            
+
+            <div class="row">
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="sports">
+                        Sports
+                  </label>
+
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="music">
+                        Musique
+                  </label>
+            </div>
+            <div class="row">
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="art">
+                        Art
+                  </label>
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="food">
+                        Nourriture
+                  </label>
+            </div>
+            <div class="row">
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="travel">
+                        Voyage
+                  </label>
+                  <label class="btn btn-outline-primary mx-2 col">
+                        <input class="btn-check" type="radio" name="categories" value="news">
+                        Infos
+                  </label>
+            </div>
+      </fieldset>
+
+      <!-- Content -->
+      <h2 class="my-2 text-center">Contenu</h2>
+      <textarea class="form-control" name="post-content" rows="10" cols="50" maxlength="500" placeholder="Partagez vos idées..."></textarea>
+
+      <!-- Image -->
+      <h2 class="my-2 text-center">Image (optionnel)</h2>
+      <input class="form-control" type="file" name="post-image" accept="image/*">
+
+      <!-- Submit Button -->
+      <div class="d-flex justify-content-center my-3 gap-2">
+            <a class="btn btn-danger text-white" href="index">Annuler</a>
+            <button class="btn btn-success text-white" type="submit">Publier</button>
+      </div>
+      </form>
+
+</body>
+
+</html>

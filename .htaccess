@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Allow direct access to static files (images, css, js, etc.)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Redirect everything else to index.php
+RewriteCond %{REQUEST_URI} !.(css|gif|ico|jpg|jpeg|js|png|svg|webp)$
+RewriteRule ^ index.php [L]
